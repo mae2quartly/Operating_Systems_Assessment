@@ -40,6 +40,13 @@ This is an individual submission developed remotely on csctcloud.uwe.ac.uk withi
 
 # Worksheet 0 
 
+![Worksheet 0 Task 1 Output](screenshots/w0_task1.png)
+Worksheet 0 - Task 1 Output
+![Worksheet 0 Tic-Tac-Toe Running](screenshots/w0_tictactoe_1.png)
+Worksheet 0 - Tic-Tac-Toe Running
+![Worksheet 0 Tic-Tac-Toe Victory](screenshots/w0_tictactoe_2.png)
+Worksheet 0 - Tic-Tac-Toe Victory
+
 ## Task 1 (task1.c)
 During Task 1 (pointers and file I/O), I used multiple tools to help write my code. These included pointer dereferencing, array traversal, null-safe array comparison, file summation and 2D array printing.
 
@@ -56,6 +63,15 @@ During task 2, I used two more important tools to write my code. Including multi
   - Passing the state of the game board by pointer - Passing the board pointer into display, validation and win-check functions. This avoids copying the entire board structure on the call stack every time a move has been made and the board needs to be checked, and keeps the game state synchronised across modules
 
 # Worksheet 1
+
+![Worksheet 1 Task 1 output](screenshots/w1_task1.png)
+Worksheet 1 - Task 1 output 
+![Worksheet 1 Task 2_1 output](screenshots/w1_task2_1.png)
+Worksheet 1 - Task 2_1 output 
+![Worksheet 1 Task 2_2 output](screenshots/w1_task2_2.png)
+Worksheet 1 - Task 2_2 output 
+![Worksheet 1 Task 2_3 output](screenshots/w1_task2_3.png)
+Worksheet 1 - Task 2_3 output
 
 ## Task 1 - Calling Assembler from C
 A few of the key coding methods I have trialled and used in Task 1 (task1.asm, task1_2.asm, driver.c, asm_io.asm) are as follows. 
@@ -78,6 +94,9 @@ A coding method trialled and used within my first Makefile.
 
 # Worksheet 2 Part 1 
 
+![Worksheet 2 Boot and Framebuffer](screenshots/w2_boot_prompt.png)
+Worksheet 2 - Boot and Framebuffer 
+
 ## Task 1 - Multiboot Kernel, Linker Script and GRUB ISO
 Methods used within loader.asm, link.ld and menu.lst. 
 
@@ -99,6 +118,13 @@ Methods used within io.s and frame_buffer.c.
 
 # Worksheet 2 Part 2 
 
+![Worksheet 2 Shell Commands](screenshots/w2_shell_commands.png)
+Worksheet 2 - Shell Commands 
+![Worksheet 2 Test and Error Handling](screenshots/w2_test_and_error.png)
+Worksheet 2 - Test and Error Handling
+![Worksheet 2 Clear Command](screenshots/w2_clear.png)
+Worksheet 2 - Clear Command
+
 ## Task 1 - PIC Remapping, IDT and Keyboard Handler 
 Methods used within pic.c, interrupts.c, interrupt_asm.s, keyboard.c. 
 
@@ -118,3 +144,7 @@ Method used with getc() and readline() functions.
 Custom string helpers - 
 Compares string characters between 2 different strings character-by-character instead of using <string.h>. Standard libraries are disabled already under -nostdlib, so custom helpers let the shell safely carry out os instructions. 
 
+## References
+- Carter, P. (2019) *PC Assembly Language*. Available via UWE Blackboard.
+- Helin, E. and Renberg, A. (2015) *The Little Book about OS Development*. Available via UWE Blackboard.
+- OSDev Wiki (2026) *8259 PIC / PS/2 Keyboard / Interrupt Descriptor Table*. Available at: https://wiki.osdev.org/
