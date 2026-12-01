@@ -46,6 +46,9 @@ Worksheet 0 - Task 1 Output
 Worksheet 0 - Tic-Tac-Toe Running
 ![Worksheet 0 Tic-Tac-Toe Victory](screenshots/w0_tictactoe_2.png)
 Worksheet 0 - Tic-Tac-Toe Victory
+![Worksheet 0 Testing](screenshots/w0_edge_cases.png)
+Worksheet 0 - Testing
+In this test, I started by intentionally entering out-of-bounds numbers which were not allocated to a square on the board. The program rejects this and asks for another input that is within the bounds set. The player who entered the invalid number is not skipped, and the board is preserved for the next move. 
 
 ## Task 1 (task1.c)
 During Task 1 (pointers and file I/O), I used multiple tools to help write my code. These included pointer dereferencing, array traversal, null-safe array comparison, file summation and 2D array printing.
@@ -72,11 +75,14 @@ Worksheet 1 - Task 2_1 output
 Worksheet 1 - Task 2_2 output 
 ![Worksheet 1 Task 2_3 output](screenshots/w1_task2_3.png)
 Worksheet 1 - Task 2_3 output
+![Worksheet 1 Testing](screenshots/w1_boundary_tests.png)
+Worksheet 1 - Testing
+To verify the conditional jump logic in task2_1 and task2_3, I tested values right on the boundaries for task2_1 and values outside the boundaries and values that were inverted for task2_3. Invalid numbers trigger an error message without entering a loop or reading past the allocated .bss array. 
 
 ## Task 1 - Calling Assembler from C
 A few of the key coding methods I have trialled and used in Task 1 (task1.asm, task1_2.asm, driver.c, asm_io.asm) are as follows. 
 
-  - cdecl calling convention - declaring 'int _attribute_((cdecl)) asm_main(void);' in driver.c to ensure C and NASM agree on the stack frame layout, order of parameters, register preservation (ebx, esi, edi, ebp) and returning exit status in eax. 
+  - cdecl calling convention - declaring 'int _attribute_((cdecl)) asm_main(void);' in driver.c to ensure C and NASM agree on the stack frame layout, order of parameters, register preservation (ebx, esi, edi, ebp) and returning the exit status in eax. 
   - 32-bit target flags - explicitly assembling and linking 32-bit objects on a 64 bit host (csctcloud). This is used because protected-mode x86 kernels use 32 bit registers; therefore, both C and assembly object files must share the elf_i386 ABI, or they will not link quickly. 
   - global memory and asm_io macros - These are used by storing operands in .data/.bss and calling print_int/read_int; this exposes how high-level variables map directly to labelled memory addresses and how CPU registers act as bridges between memory and input/output routines. 
 
@@ -120,10 +126,11 @@ Methods used within io.s and frame_buffer.c.
 
 ![Worksheet 2 Shell Commands](screenshots/w2_shell_commands.png)
 Worksheet 2 - Shell Commands 
-![Worksheet 2 Test and Error Handling](screenshots/w2_test_and_error.png)
-Worksheet 2 - Test and Error Handling
 ![Worksheet 2 Clear Command](screenshots/w2_clear.png)
 Worksheet 2 - Clear Command
+![Worksheet 2 Test and Error Handling](screenshots/w2_test_and_error.png)
+Worksheet 2 - Testing
+Running test verifies that user input is echoed cleanly onto the VGA framebuffer exactly. Entering an unrecognised command after this confirms that the string-matching helpers fall through safely to an error message rather than crashing the kernel over a simple input. 
 
 ## Task 1 - PIC Remapping, IDT and Keyboard Handler 
 Methods used within pic.c, interrupts.c, interrupt_asm.s, keyboard.c. 
