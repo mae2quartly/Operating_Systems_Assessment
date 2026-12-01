@@ -2,11 +2,11 @@
 
 ## Build and Run Commands 
 - Worksheet 0 -
-  - cd ~/operating_systems_y2/worksheet_0
+  - cd ~/operating_systems_y2/worksheet0
   - gcc -Wall -Wextra task1.c -o task1 && ./task1
   - ./tictactoe
 - Worksheet 1 -
-  - cd ~/operating_systems_y2/worksheet_1
+  - cd ~/operating_systems_y2/worksheet1
   - make clean && make task1 task1_2 task2_1 task2_2 task2_3
   - ./task1
   - ./task1_2
@@ -30,7 +30,7 @@
 - worksheet1/
     - files for worksheet 1
     - 32 bit x86 NASM assembly
-- worksheet2/
+- worksheet_2/
     - files for worksheet 2
     - bare-metal kernel, drivers, myos> shell, GRUB ISO
 - screenshots/
@@ -56,7 +56,7 @@ During Task 1 (pointers and file I/O), I used multiple tools to help write my co
   - Pointer dereferencing - Declaring 'int *ptr_to_n = &n' for example, modifies n directly in memory rather than modifying a local copy. I used this for practice for passing buffer pointers into kernel drivers later.
   - Array traversal - Using '*(ptr + i)' to traverse {10, 30, 2000}. This was used to demonstrate how C scales pointer increments by sizeof(int) (4 bytes) across contiguous memory.
   - Null-safe array comparison - Checking 'if (a == NULL || b == NULL) return 0;' before comparing length elements to prevent undefined dereferencing/segmentation faults when invalid pointers have been passed and to enforce length bounds, as raw C pointers carry no metadata for array size.
-  - File summation (foo.txt) - Using 'fopen(..., "r")' and 'fscanf' to sum data. OS file-stream abstractions such as FILE* in the Linux kernel.
+  - File summation (foo.txt) - Using 'fopen(..., "r")' and 'fscanf' to sum data. OS file-stream abstractions such as FILE* in the C standard library.
   - 2D array printing - Indexing a flat pointer by '*(arr + row * width + col)' as hardware RAM is one-dimensional; therefore calculating linear offsets from (x, y) coordinates is identical to how 'fb_move(x,y)' maps column and row onto the text buffer.
 
 ## Task 2 (tictactoe)
